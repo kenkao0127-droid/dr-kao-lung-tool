@@ -97,10 +97,46 @@
     font-weight: 700;
 }
 
+.caat-scale {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "low high" "options options";
+    gap: 0.5rem 0.75rem;
+}
+
+.caat-anchor {
+    color: #374151;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.caat-anchor strong {
+    display: block;
+    color: #166534;
+}
+
+.caat-anchor-low {
+    grid-area: low;
+}
+
+.caat-anchor-high {
+    grid-area: high;
+    text-align: right;
+}
+
 .caat-options {
+    grid-area: options;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0.25rem;
+}
+
+@media (min-width: 768px) {
+    .caat-scale {
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, 2fr) minmax(0, 1fr);
+        grid-template-areas: "low options high";
+        align-items: center;
+    }
 }
 
 .caat-choice {

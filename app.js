@@ -183,11 +183,49 @@ varForm.addEventListener('submit', (e) => {
 
 // --- COPD symptom scores ---
 const caatItems = [
-    '咳嗽', '痰', '胸悶', '上坡或爬樓梯時喘', '居家活動',
-    '外出的信心', '睡眠', '體力'
+    {
+        title: '咳嗽',
+        low: '我從不咳嗽。',
+        high: '我一直在咳嗽。'
+    },
+    {
+        title: '痰',
+        low: '我胸腔裡一點痰也沒有。',
+        high: '我胸腔裡有很多痰（黏液）。'
+    },
+    {
+        title: '胸悶',
+        low: '我完全不覺得胸悶。',
+        high: '我的胸悶很嚴重。'
+    },
+    {
+        title: '上坡或爬樓梯時喘',
+        low: '走上坡或爬一層樓梯時，我不會喘。',
+        high: '走上坡或爬一層樓梯時，我非常喘。'
+    },
+    {
+        title: '居家活動',
+        low: '在家做日常活動時，我不受限制。',
+        high: '在家做日常活動時，我受到很大限制。'
+    },
+    {
+        title: '外出的信心',
+        low: '即使有肺病，我仍有信心出門。',
+        high: '肺病讓我對出門完全沒信心。'
+    },
+    {
+        title: '睡眠',
+        low: '我睡得很安穩。',
+        high: '肺病讓我睡不安穩。'
+    },
+    {
+        title: '體力',
+        low: '我覺得精力十分充沛。',
+        high: '我覺得完全沒有精力。'
+    }
 ];
 
-document.getElementById('caat-questions').innerHTML = caatItems.map((item, index) => {
+document.getElementById('caat-questions').innerHTML = caatItems.map(({ title, low, high }, index) => {
     const question = index + 1;
     const choices = Array.from({ length: 6 }, (_, score) => `
         <label class="caat-choice">
@@ -197,9 +235,13 @@ document.getElementById('caat-questions').innerHTML = caatItems.map((item, index
     ).join('');
 
     return `
-        <fieldset class="caat-question">
-            <legend>第 ${question} 題 · ${item}</legend>
-            <div class="caat-options">${choices}</div>
+        <fieldset class="caat-question" aria-describedby="caat-${question}-low caat-${question}-high">
+            <legend>第 ${question} 題 · ${title}</legend>
+            <div class="caat-scale">
+                <p id="caat-${question}-low" class="caat-anchor caat-anchor-low"><strong>0 分</strong> ${low}</p>
+                <p id="caat-${question}-high" class="caat-anchor caat-anchor-high"><strong>5 分</strong> ${high}</p>
+                <div class="caat-options">${choices}</div>
+            </div>
         </fieldset>`;
 }).join('');
 
