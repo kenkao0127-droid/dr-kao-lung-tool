@@ -31,7 +31,7 @@
         }
     </script>
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=copd-1">
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -46,7 +46,7 @@
         <!-- Header -->
         <header class="text-center mb-8 glass-panel p-6 rounded-2xl shadow-xl">
             <h1 class="text-3xl md:text-5xl font-bold text-brand-700 tracking-wider mb-2">高醫師的肺功能小工具</h1>
-            <p class="text-brand-600/80 font-medium tracking-widest text-sm md:text-base">Asthma Control & Lung Function Assessment</p>
+            <p class="text-brand-600/80 font-medium tracking-widest text-sm md:text-base">氣喘控制、肺功能與肺阻塞症狀評估</p>
         </header>
 
         <!-- Navigation Tabs -->
@@ -59,6 +59,12 @@
             </button>
             <button class="tab-btn" data-target="var-section">
                 <i class="fa-solid fa-chart-line mr-2"></i>變異率
+            </button>
+            <button class="tab-btn" data-target="caat-section">
+                <i class="fa-solid fa-list-check mr-2" aria-hidden="true"></i>CAAT 評估
+            </button>
+            <button class="tab-btn" data-target="mmrc-section">
+                <i class="fa-solid fa-person-walking mr-2" aria-hidden="true"></i>mMRC 分級
             </button>
             <button class="tab-btn" data-target="history-section">
                 <i class="fa-solid fa-clock-rotate-left mr-2"></i>歷史紀錄
@@ -221,6 +227,79 @@
                 </div>
             </section>
 
+            <section id="caat-section" class="tab-content hidden glass-panel p-6 rounded-2xl shadow-xl" aria-labelledby="caat-heading">
+                <h2 id="caat-heading" class="text-2xl font-bold text-brand-700 border-b-2 border-brand-100 pb-3 mb-6">
+                    慢性呼吸道評估測試（CAAT）
+                </h2>
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6 rounded-r-lg">
+                    <p class="text-sm text-blue-900">先開啟官方問卷，依照您目前的情況作答，再回到這裡按順序點選每題的分數。8 題都要選，每題 0 到 5 分。</p>
+                    <a class="inline-block mt-3 font-bold text-blue-800 underline underline-offset-4"
+                        href="https://gaapp.org/wp-content/uploads/2026/08/CAAT_AU1.0_cmn-TW_30JUN2023.pdf"
+                        target="_blank" rel="noopener noreferrer">開啟官方臺灣繁體中文版（PDF，另開視窗）</a>
+                </div>
+                <form id="caat-form" class="space-y-6">
+                    <div id="caat-questions" class="space-y-4"></div>
+                    <div class="text-center">
+                        <button type="submit" class="primary-btn w-full md:w-auto">計算並儲存</button>
+                    </div>
+                </form>
+                <div id="caat-result" class="mt-8 result-box p-6 rounded-xl text-center" hidden>
+                    <h3 tabindex="-1" class="text-xl font-bold">
+                        CAAT 總分
+                        <span class="block mt-2"><span id="caat-score" class="text-4xl text-brand-700"></span> / 40 分</span>
+                    </h3>
+                    <p class="mt-2">分數越高，表示肺病對日常生活的影響越大。</p>
+                </div>
+            </section>
+
+            <section id="mmrc-section" class="tab-content hidden glass-panel p-6 rounded-2xl shadow-xl" aria-labelledby="mmrc-heading">
+                <h2 id="mmrc-heading" class="text-2xl font-bold text-brand-700 border-b-2 border-brand-100 pb-3 mb-6">
+                    呼吸困難分級（mMRC）
+                </h2>
+                <form id="mmrc-form" class="space-y-6">
+                    <fieldset>
+                        <legend class="text-gray-800 mb-3">請選出最符合您平常活動情況的一項。</legend>
+                        <div class="space-y-3">
+                            <label class="radio-label mmrc-choice">
+                                <input type="radio" name="mmrc" value="0" required>
+                                <span><strong>0 級</strong>　只有在做劇烈運動時才會喘。</span>
+                            </label>
+                            <label class="radio-label mmrc-choice">
+                                <input type="radio" name="mmrc" value="1">
+                                <span><strong>1 級</strong>　在平地快走或走上緩坡時會喘。</span>
+                            </label>
+                            <label class="radio-label mmrc-choice">
+                                <input type="radio" name="mmrc" value="2">
+                                <span><strong>2 級</strong>　因為喘，在平地走得比同齡的人慢，或按自己的速度走也需要停下來喘口氣。</span>
+                            </label>
+                            <label class="radio-label mmrc-choice">
+                                <input type="radio" name="mmrc" value="3">
+                                <span><strong>3 級</strong>　在平地走約 100 公尺或走幾分鐘後，就得停下來喘口氣。</span>
+                            </label>
+                            <label class="radio-label mmrc-choice">
+                                <input type="radio" name="mmrc" value="4">
+                                <span><strong>4 級</strong>　喘到無法出門，或在穿脫衣服時就會喘。</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div class="text-center">
+                        <button type="submit" class="primary-btn w-full md:w-auto">顯示分級並儲存</button>
+                    </div>
+                </form>
+                <div id="mmrc-result" class="mt-8 result-box p-6 rounded-xl text-center" hidden>
+                    <h3 tabindex="-1" class="text-xl font-bold">
+                        mMRC 分級
+                        <span class="block mt-2"><span id="mmrc-score" class="text-4xl text-brand-700"></span> 級</span>
+                    </h3>
+                    <p class="mt-2">級數越高，表示呼吸困難對活動的影響越大。</p>
+                </div>
+                <p class="mt-6 text-sm text-gray-600">
+                    量表參考<a class="ml-1 underline underline-offset-4"
+                        href="https://health99.hpa.gov.tw/media/public/pdf/21978.pdf"
+                        target="_blank" rel="noopener noreferrer">國民健康署肺阻塞照護手冊（PDF）</a>
+                </p>
+            </section>
+
             <!-- History Section -->
             <section id="history-section" class="tab-content hidden glass-panel p-6 rounded-2xl shadow-xl">
                 <h2 class="text-2xl font-bold text-brand-700 border-b-2 border-brand-100 pb-3 mb-6 flex items-center justify-between">
@@ -229,7 +308,8 @@
                         <i class="fa-solid fa-trash-can mr-1"></i>清除紀錄
                     </button>
                 </h2>
-                
+                <p class="mb-4 text-sm text-gray-600">分數只儲存在目前使用的瀏覽器。</p>
+
                 <div class="overflow-x-auto rounded-lg shadow-sm border border-brand-100/50 bg-white/40">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -238,6 +318,8 @@
                                 <th class="p-3 font-bold">ACT 分數</th>
                                 <th class="p-3 font-bold">PEFR 達成率</th>
                                 <th class="p-3 font-bold">PEF 變異率</th>
+                                <th class="p-3 font-bold whitespace-nowrap">CAAT 總分</th>
+                                <th class="p-3 font-bold whitespace-nowrap">mMRC 分級</th>
                             </tr>
                         </thead>
                         <tbody id="history-table-body" class="divide-y divide-brand-100/50">
@@ -264,6 +346,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="app.js"></script>
+    <script src="app.js?v=copd-1"></script>
 </body>
 </html>

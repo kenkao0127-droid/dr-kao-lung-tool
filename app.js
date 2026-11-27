@@ -181,7 +181,55 @@ varForm.addEventListener('submit', (e) => {
 });
 
 
-// --- 4. History Rendering ---
+// --- COPD symptom scores ---
+const caatItems = [
+    '咳嗽', '痰', '胸悶', '上坡或爬樓梯時喘', '居家活動',
+    '外出的信心', '睡眠', '體力'
+];
+
+document.getElementById('caat-questions').innerHTML = caatItems.map((item, index) => {
+    const question = index + 1;
+    const choices = Array.from({ length: 6 }, (_, score) => `
+        <label class="caat-choice">
+            <input type="radio" name="caat-${question}" value="${score}" required>
+            <span>${score}</span>
+        </label>`
+    ).join('');
+
+    return `
+        <fieldset class="caat-question">
+            <legend>第 ${question} 題 · ${item}</legend>
+            <div class="caat-options">${choices}</div>
+        </fieldset>`;
+}).join('');
+
+function bindCopdScore(id, type, unit, calculateScore) {
+    const form = document.getElementById(`${id}-form`);
+    const result = document.getElementById(`${id}-result`);
+    const scoreText = document.getElementById(`${id}-score`);
+
+    form.addEventListener('change', () => {
+        result.hidden = true;
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const score = calculateScore(new FormData(form));
+
+        scoreText.textContent = score;
+        result.hidden = false;
+        result.querySelector('h3').focus();
+        saveToHistory({ type, score, details: `${score} ${unit}` });
+    });
+}
+
+bindCopdScore('caat', 'CAAT', '分', (answers) => (
+    caatItems.reduce((total, _, index) => total + Number(answers.get(`caat-${index + 1}`)), 0)
+));
+bindCopdScore('mmrc', 'MMRC', '級', (answers) => Number(answers.get('mmrc')));
+
+
+// --- History Rendering ---
 function renderHistory() {
     const tbody = document.getElementById('history-table-body');
     const noMsg = document.getElementById('no-history-msg');
@@ -204,6 +252,8 @@ function renderHistory() {
         let actCol = '-';
         let pefrCol = '-';
         let varCol = '-';
+        const caatCol = record.type === 'CAAT' ? `${Number(record.score)} 分` : '-';
+        const mmrcCol = record.type === 'MMRC' ? `${Number(record.score)} 級` : '-';
         
         if (record.type === 'ACT') actCol = `<span class="font-bold text-blue-700">${record.details}</span>`;
         if (record.type === 'PEFR') {
@@ -222,6 +272,8 @@ function renderHistory() {
             <td class="p-3">${actCol}</td>
             <td class="p-3">${pefrCol}</td>
             <td class="p-3">${varCol}</td>
+            <td class="p-3">${caatCol}</td>
+            <td class="p-3">${mmrcCol}</td>
         `;
         tbody.appendChild(tr);
     });

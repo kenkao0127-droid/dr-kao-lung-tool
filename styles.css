@@ -84,6 +84,70 @@
     height: 1.1rem;
 }
 
+.caat-question {
+    min-width: 0;
+    padding: 0.5rem 0.625rem 0.75rem;
+    border: 1px solid #d1e5d8;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.caat-question legend {
+    padding: 0 0.25rem;
+    font-weight: 700;
+}
+
+.caat-options {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.25rem;
+}
+
+.caat-choice {
+    position: relative;
+    cursor: pointer;
+}
+
+.caat-choice input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.caat-choice span {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border: 2px solid #a6b9ad;
+    border-radius: 0.5rem;
+    background: white;
+    font-weight: 700;
+}
+
+.caat-choice input:checked + span {
+    border-color: #166534;
+    background: #166534;
+    color: white;
+}
+
+.caat-choice input:focus-visible + span,
+.mmrc-choice:has(input:focus-visible) {
+    outline: 2px solid #166534;
+    outline-offset: 2px;
+}
+
+.mmrc-choice {
+    justify-content: flex-start;
+    align-items: baseline;
+    text-align: left;
+    padding-inline: 0.75rem;
+}
+
+.mmrc-choice input {
+    flex: none;
+}
+
 .form-input {
     width: 100%;
     padding: 0.75rem 1rem;
